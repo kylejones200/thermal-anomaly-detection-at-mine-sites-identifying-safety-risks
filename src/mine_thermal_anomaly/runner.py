@@ -7,8 +7,8 @@ import logging
 import sys
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
-import signalplot
 
 from mine_thermal_anomaly.config import load_config
 from mine_thermal_anomaly.paths import DEFAULT_CONFIG_PATH
@@ -21,6 +21,8 @@ from mine_thermal_anomaly.plots_blog16 import (
     create_main_thermal_time_series,
     create_spatial_thermal_heatmap,
 )
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def _configure_logging(level: str) -> None:
@@ -42,7 +44,6 @@ def _cmd_viz06(config_path: Path) -> int:
     config = load_config(config_path)
     _configure_logging(config.logging_level)
     np.random.seed(config.random_seed)
-    signalplot.apply(font_family=config.font_family)
     logger = logging.getLogger(__name__)
     logger.info("THERMAL ANOMALY DETECTION - BLOG 06 FIGURES")
     paths = [
@@ -61,7 +62,6 @@ def _cmd_viz16(config_path: Path) -> int:
     config = load_config(config_path)
     _configure_logging(config.logging_level)
     np.random.seed(config.random_seed)
-    signalplot.apply(font_family=config.font_family)
     logger = logging.getLogger(__name__)
     logger.info("MINE THERMAL ANOMALY (MODIS) - BLOG 16 FIGURES")
     paths = [
